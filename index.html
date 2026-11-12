@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide enseignant - Co-intervention 1MCVA - Séance 10</title>
+  <style>
+    :root {
+      --navy: #132238;
+      --blue: #215b93;
+      --teal: #0f766e;
+      --green: #26734d;
+      --gold: #b7791f;
+      --red: #b42318;
+      --rose: #9f2867;
+      --ink: #172033;
+      --muted: #5e6878;
+      --line: #d9e0e8;
+      --soft: #f5f7fa;
+      --white: #ffffff;
+      --shadow: 0 12px 35px rgba(19, 34, 56, .10);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #eef2f6;
+      font: 16px/1.58 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input { font: inherit; }
+    a { color: var(--blue); }
+    h1, h2, h3, h4 { color: var(--navy); line-height: 1.2; }
+    h1 { margin: .2rem 0 .7rem; font-size: clamp(1.9rem, 4vw, 3.2rem); }
+    h2 { margin: 0 0 1rem; font-size: clamp(1.5rem, 3vw, 2.15rem); }
+    h3 { margin: 1.6rem 0 .7rem; font-size: 1.26rem; }
+    h4 { margin: 1.2rem 0 .45rem; font-size: 1.03rem; }
+    p { margin: .55rem 0; }
+    ul, ol { padding-left: 1.3rem; }
+    li + li { margin-top: .35rem; }
+    .shell { max-width: 1500px; margin: 0 auto; }
+    .hero {
+      padding: 2.1rem clamp(1rem, 4vw, 3.5rem) 1.7rem;
+      color: white;
+      background: linear-gradient(125deg, #132238 0%, #215b93 55%, #0f766e 120%);
+    }
+    .hero h1, .hero p { color: white; }
+    .eyebrow {
+      display: inline-block;
+      padding: .28rem .7rem;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: .78rem;
+      font-weight: 800;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 1.2rem; align-items: end; }
+    .hero-meta {
+      padding: 1rem;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 14px;
+    }
+    .hero-meta strong { display: block; font-size: 1.05rem; }
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .55rem;
+      padding: .75rem clamp(1rem, 4vw, 3.5rem);
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+    .btn {
+      cursor: pointer;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: .55rem .8rem;
+      color: var(--navy);
+      background: white;
+      font-weight: 750;
+    }
+    .btn:hover, .btn:focus-visible { border-color: var(--blue); outline: 3px solid rgba(33,91,147,.14); }
+    .btn.primary { color: white; border-color: var(--blue); background: var(--blue); }
+    .layout {
+      display: grid;
+      grid-template-columns: 255px minmax(0, 1fr);
+      gap: 1.25rem;
+      padding: 1.25rem;
+      align-items: start;
+    }
+    .side {
+      position: sticky;
+      top: 76px;
+      max-height: calc(100vh - 95px);
+      overflow: auto;
+      padding: 1rem;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .side h2 { font-size: 1rem; margin: 0 0 .65rem; }
+    .side a {
+      display: block;
+      padding: .48rem .55rem;
+      color: #344054;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: .92rem;
+    }
+    .side a:hover { color: var(--blue); background: #eef6ff; }
+    .main { min-width: 0; }
+    .panel {
+      margin: 0 0 1.2rem;
+      padding: clamp(1rem, 3vw, 1.8rem);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 86px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .85rem; }
+    .card {
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--soft);
+    }
+    .card h3, .card h4 { margin-top: 0; }
+    .tag {
+      display: inline-block;
+      margin: 0 .35rem .35rem 0;
+      padding: .22rem .56rem;
+      border-radius: 999px;
+      color: #344054;
+      background: #edf2f7;
+      font-size: .78rem;
+      font-weight: 800;
+    }
+    .tag.math { color: #174b7a; background: #e8f3ff; }
+    .tag.vente { color: #17613f; background: #e8f7ef; }
+    .tag.alert { color: #912018; background: #feeceb; }
+    .callout {
+      margin: 1rem 0;
+      padding: .95rem 1rem;
+      border-left: 5px solid var(--blue);
+      border-radius: 10px;
+      background: #edf6ff;
+    }
+    .callout strong:first-child { color: var(--navy); }
+    .callout.warning { border-color: var(--red); background: #fff0ef; }
+    .callout.business { border-color: var(--green); background: #edf9f2; }
+    .callout.teacher { border-color: var(--gold); background: #fff8e8; }
+    .callout.nuance { border-color: var(--rose); background: #fff1f8; }
+    .answer {
+      margin: .8rem 0;
+      padding: 1rem;
+      border: 1px solid #b9d7ef;
+      border-radius: 12px;
+      background: #f7fbff;
+    }
+    .formula {
+      overflow-x: auto;
+      margin: .65rem 0;
+      padding: .75rem .9rem;
+      color: #102a43;
+      background: #eaf1f8;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .oral {
+      margin: .75rem 0;
+      padding: .8rem 1rem;
+      border-radius: 10px;
+      color: #573b00;
+      background: #fff7df;
+    }
+    .oral::before { content: "À dire : "; font-weight: 900; }
+    details {
+      margin: .8rem 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+    }
+    summary {
+      cursor: pointer;
+      padding: .85rem 1rem;
+      color: var(--navy);
+      font-weight: 850;
+    }
+    details > div { padding: 0 1rem 1rem; }
+    table { width: 100%; border-collapse: collapse; margin: .8rem 0; font-size: .94rem; }
+    th, td { padding: .58rem .62rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--navy); background: #edf2f7; }
+    .table-wrap { overflow-x: auto; }
+    .calc {
+      padding: 1rem;
+      color: white;
+      background: linear-gradient(135deg, #173b62, #0f766e);
+      border-radius: 15px;
+    }
+    .calc h3, .calc label { color: white; }
+    .calc-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .65rem; }
+    .calc label { display: block; font-size: .82rem; font-weight: 800; }
+    .calc input { width: 100%; margin-top: .25rem; padding: .55rem; border: 0; border-radius: 8px; }
+    .calc-output { margin-top: .85rem; padding: .8rem; color: var(--navy); background: white; border-radius: 10px; }
+    .chart-wrap { overflow-x: auto; padding: .5rem; border: 1px solid var(--line); border-radius: 14px; background: white; }
+    .chart-wrap svg { display: block; width: 100%; min-width: 650px; height: auto; }
+    .legend { display: flex; flex-wrap: wrap; gap: 1rem; margin: .6rem 0; font-size: .9rem; }
+    .dot { display: inline-block; width: .75rem; height: .75rem; margin-right: .3rem; border-radius: 50%; }
+    .checklist { list-style: none; padding: 0; }
+    .checklist li { position: relative; padding-left: 1.7rem; }
+    .checklist li::before { content: "✓"; position: absolute; left: .2rem; color: var(--green); font-weight: 900; }
+    .depth { display: block; }
+    body.focus .depth { display: none; }
+    body.projection { font-size: 19px; }
+    body.projection .side { display: none; }
+    body.projection .layout { grid-template-columns: 1fr; max-width: 1120px; margin: auto; }
+    .muted { color: var(--muted); }
+    .small { font-size: .88rem; }
+    .result { color: var(--green); font-weight: 900; }
+    .error { color: var(--red); font-weight: 900; }
+    footer { padding: 1.5rem; color: #52606d; text-align: center; font-size: .88rem; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .layout, .grid-3 { grid-template-columns: 1fr; }
+      .side { position: static; max-height: none; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .calc-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width: 560px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .panel { border-radius: 12px; }
+      .controls { position: static; }
+    }
+    @media print {
+      body { background: white; font-size: 11pt; }
+      .controls, .side, .no-print { display: none !important; }
+      .layout { display: block; padding: 0; }
+      .hero { padding: 1cm; background: white; color: black; border-bottom: 2px solid #222; }
+      .hero h1, .hero p { color: black; }
+      .hero-meta { border: 1px solid #aaa; }
+      .panel { box-shadow: none; break-inside: avoid; border: 1px solid #bbb; }
+      details { break-inside: avoid; }
+      details > div { display: block !important; }
+      summary { list-style: none; }
+      .chart-wrap svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell hero-grid">
+      <div>
+        <span class="eyebrow">Conducteur enseignant interactif</span>
+        <h1>Co-intervention maths - vente</h1>
+        <p><strong>1MCVA - Séance 10</strong> : suite arithmétique, fonctions offre-demande et comparaison de fréquentations.</p>
+      </div>
+      <div class="hero-meta">
+        <strong>Finalité</strong>
+        <span>Faire résoudre les problèmes mathématiques tout en donnant du sens commercial aux résultats.</span>
+        <strong style="margin-top:.7rem">Points de vigilance</strong>
+        <span>Deux incohérences de l’énoncé sont signalées et traitées.</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="controls" aria-label="Commandes du document">
+    <button class="btn primary" type="button" onclick="setAll(true)">Tout ouvrir</button>
+    <button class="btn" type="button" onclick="setAll(false)">Tout fermer</button>
+    <button class="btn" id="focusBtn" type="button" onclick="toggleFocus()">Mode direct</button>
+    <button class="btn" id="projectionBtn" type="button" onclick="toggleProjection()">Mode projection</button>
+    <button class="btn" type="button" onclick="window.print()">Imprimer</button>
+  </nav>
+
+  <div class="shell layout">
+    <aside class="side" aria-label="Sommaire">
+      <h2>Accès rapide</h2>
+      <a href="#referentiel">Ancrage référentiel</a>
+      <a href="#anomalies">Alertes avant le cours</a>
+      <a href="#ex1">1. Coût du crédit</a>
+      <a href="#ex2">2. Offre et demande</a>
+      <a href="#ex3">3. Fréquentation des parcs</a>
+      <a href="#synthese">Synthèse vente-commerce</a>
+      <a href="#sortie">Questions de fin</a>
+    </aside>
+
+    <main class="main">
+      <section class="panel" id="referentiel">
+        <h2>Ancrage dans le référentiel MCV</h2>
+        <p>La séance reste pilotée par les mathématiques, mais les commentaires professionnels mobilisent des éléments précis du référentiel de la classe de première MCV, option A.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Référentiel</th><th>Formulation officielle mobilisée</th><th>Exercices concernés</th></tr></thead>
+            <tbody>
+              <tr><td>Bloc n° 1 - Conseiller et vendre</td><td>« Réaliser la vente dans un cadre omnicanal » et « Assurer l’exécution de la vente ».</td><td>Crédit, financement, argumentation du prix.</td></tr>
+              <tr><td>Activité 1 - Conseil et vente</td><td>« Argumentation d’une solution (produit et/ou service et prix) » ; les « modalités de financement » font partie des ressources professionnelles.</td><td>Exercice 1.</td></tr>
+              <tr><td>Résultat attendu</td><td>« Les conditions de paiement, de financement et de livraison sont réalistes et adaptées ».</td><td>Exercice 1.</td></tr>
+              <tr><td>Bloc n° 4A - Animer et gérer l’espace commercial</td><td>« Assurer les opérations préalables à la vente » et « Développer la clientèle ».</td><td>Exercices 2 et 3.</td></tr>
+              <tr><td>Compétences détaillées 4A</td><td>« Établir le prix en fonction de variables commerciales données » ; « Comparer les résultats aux objectifs fixés et proposer des actions correctrices ».</td><td>Offre-demande, fréquentation, décision commerciale.</td></tr>
+              <tr><td>Savoirs associés</td><td>« Les méthodes de fixation des prix (coût, demande, concurrence) » et les indicateurs : chiffre d’affaires, quantités vendues, marges, panier moyen.</td><td>Exercices 2 et 3.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout business">
+          <strong>Fil rouge Vente</strong> : transformer une donnée chiffrée en information utile pour conseiller, fixer un prix, anticiper la demande, organiser les moyens et décider.
+        </div>
+      </section>
+
+      <section class="panel" id="anomalies">
+        <h2>Deux alertes à connaître avant le cours</h2>
+        <div class="grid-2">
+          <div class="callout warning">
+            <strong>Exercice 1 : écart de 30 €</strong>
+            <p>Avec 19 472 €, une baisse annuelle de 198 € et 15 versements, la somme remboursée vaut 271 290 €. Le coût du crédit vaut donc <strong>23 790 €</strong>, et non 23 760 €.</p>
+            <p class="oral">Nos calculs sont cohérents entre eux. L’écart vient vraisemblablement d’une donnée ou d’un résultat attendu mal recopié dans le support.</p>
+          </div>
+          <div class="callout warning">
+            <strong>Exercice 3 : deux croisements</strong>
+            <p>Les courbes se croisent deux fois si les points annuels sont reliés : vers <strong>x = 6,89</strong> et <strong>x = 8,33</strong>. La question emploie pourtant le singulier.</p>
+            <p class="oral">Le graphique nous oblige à retenir deux solutions. C’est précisément pour cela qu’on vérifie toujours l’ensemble de l’intervalle.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="ex1">
+        <span class="tag math">Suite arithmétique</span><span class="tag vente">Financement</span><span class="tag alert">Anomalie chiffrée</span>
+        <h2>Exercice 1 - Quel est le coût du crédit ?</h2>
+        <div class="callout">
+          <strong>Données</strong> : capital emprunté 247 500 €, durée 15 ans, premier versement annuel 19 472 €, diminution annuelle 198 €.
+        </div>
+
+        <h3>1. Calculer le 2e et le 3e versements</h3>
+        <div class="answer">
+          <p>Chaque nouveau versement est inférieur de 198 € au précédent.</p>
+          <div class="formula">u₂ = 19 472 - 198 = 19 274 €</div>
+          <div class="formula">u₃ = 19 274 - 198 = 19 076 €</div>
+          <p class="result">Réponse : 19 274 € puis 19 076 €.</p>
+        </div>
+        <div class="oral">Le mot important est « diminue ». Il indique une soustraction. On ne retire pas 198 % et on ne retire pas 198 € au capital emprunté : on les retire au versement de l’année précédente.</div>
+
+        <details>
+          <summary>Relances possibles et erreurs fréquentes</summary>
+          <div>
+            <ul>
+              <li>Relance : « Quelle somme change d’une année à l’autre ? »</li>
+              <li>Relance : « La variation est-elle exprimée en euros ou en pourcentage ? »</li>
+              <li>Erreur : calculer 19 472 - 198 × 2 pour le 2e versement. Rappeler que le 1er versement correspond déjà au rang 1.</li>
+              <li>Erreur : écrire seulement 19 274 sans unité. Dans un contrat, l’unité monétaire est indispensable.</li>
+            </ul>
+          </div>
+        </details>
+
+        <h3>2. Justifier le modèle par une suite arithmétique</h3>
+        <div class="answer">
+          <p>Une suite est arithmétique lorsque l’on passe d’un terme au suivant en ajoutant toujours le même nombre.</p>
+          <div class="formula">uₙ₊₁ = uₙ - 198 = uₙ + (-198)</div>
+          <p>La raison est donc <strong>r = -198</strong>. Elle est négative car les versements diminuent.</p>
+          <p class="result">Réponse : (uₙ) est une suite arithmétique de premier terme u₁ = 19 472 et de raison r = -198.</p>
+        </div>
+        <div class="callout business">
+          <strong>Lien Vente</strong> : une baisse régulière des échéances peut devenir un argument commercial, car l’effort de remboursement diminue. Mais le conseiller doit annoncer le coût total et pas seulement une échéance attractive. Une mensualité faible peut cacher une durée longue ou un coût global élevé.
+        </div>
+
+        <h3>3a. Calculer le 15e versement</h3>
+        <div class="answer">
+          <p>Pour une suite arithmétique : uₙ = u₁ + (n - 1) × r.</p>
+          <div class="formula">u₁₅ = 19 472 + (15 - 1) × (-198)</div>
+          <div class="formula">u₁₅ = 19 472 - 14 × 198 = 19 472 - 2 772 = 16 700 €</div>
+          <p class="result">Réponse : le 15e et dernier versement vaut 16 700 €.</p>
+        </div>
+        <div class="oral">Il y a 14 écarts entre le 1er et le 15e terme. C’est la raison du « n - 1 ».</div>
+
+        <h3>3b. Calculer la somme des 15 versements</h3>
+        <div class="answer">
+          <p>Somme des n premiers termes d’une suite arithmétique :</p>
+          <div class="formula">Sₙ = n × (u₁ + uₙ) / 2</div>
+          <div class="formula">S₁₅ = 15 × (19 472 + 16 700) / 2</div>
+          <div class="formula">S₁₅ = 15 × 36 172 / 2 = 15 × 18 086 = 271 290 €</div>
+          <p class="result">Réponse : l’entreprise rembourse 271 290 € au total.</p>
+        </div>
+        <div class="oral">La moyenne des versements est 18 086 €. En la multipliant par 15 années, on retrouve le total. Cette vérification rend le résultat plus fiable.</div>
+
+        <h3>4. Déterminer le coût du crédit</h3>
+        <div class="answer">
+          <p>Le coût du crédit est la différence entre tout ce qui est remboursé et la somme réellement empruntée.</p>
+          <div class="formula">Coût = 271 290 - 247 500 = 23 790 €</div>
+          <p class="result">Résultat mathématique issu des données : 23 790 €.</p>
+          <p class="error">Le résultat annoncé de 23 760 € ne peut pas être obtenu avec les trois données du support.</p>
+        </div>
+        <details class="depth" open>
+          <summary>Comment gérer l’écart de l’énoncé en co-intervention</summary>
+          <div>
+            <ol>
+              <li>Faire vérifier u₁₅ et S₁₅ par deux méthodes ou à la calculatrice.</li>
+              <li>Montrer que les unités et le nombre de versements sont cohérents.</li>
+              <li>Conclure calmement à une coquille du support, sans présenter l’erreur comme un échec des élèves.</li>
+              <li>Valoriser la posture professionnelle : un vendeur ou un gestionnaire doit signaler un écart contractuel de 30 €, même s’il paraît faible.</li>
+            </ol>
+          </div>
+        </details>
+
+        <h3>5. Préciser les conditions de remboursement</h3>
+        <div class="answer">
+          <p>L’entreprise emprunte <strong>247 500 €</strong> sur <strong>15 ans</strong>. Elle effectue <strong>15 versements annuels décroissants</strong>. Le premier est de <strong>19 472 €</strong>, chaque versement diminue de <strong>198 €</strong>, et le dernier est de <strong>16 700 €</strong>. Le total remboursé est de <strong>271 290 €</strong>, soit un coût du crédit de <strong>23 790 €</strong> selon les données.</p>
+        </div>
+        <div class="callout business">
+          <strong>Commentaires Vente et commerce à développer</strong>
+          <ul>
+            <li><strong>Transparence</strong> : le client doit pouvoir distinguer capital emprunté, montant total dû, durée et rythme des échéances.</li>
+            <li><strong>Argumentation</strong> : « échéances décroissantes » est un avantage possible, mais ce n’est pas une preuve que le financement est moins cher qu’un autre.</li>
+            <li><strong>Comparaison</strong> : pour comparer deux crédits, il faut aussi connaître le taux, les frais, l’assurance, les garanties et les pénalités éventuelles. Ils ne figurent pas ici.</li>
+            <li><strong>Capacité de paiement</strong> : le plan doit rester compatible avec la trésorerie de l’entreprise. Les premiers versements sont les plus lourds.</li>
+            <li><strong>Exactitude contractuelle</strong> : une erreur de 30 € doit être expliquée et corrigée avant signature. La confiance client repose sur des chiffres vérifiables.</li>
+          </ul>
+        </div>
+
+        <div class="calc no-print">
+          <h3>Simulateur de contrôle</h3>
+          <div class="calc-grid">
+            <label>Capital emprunté (€)<input id="capital" type="number" value="247500"></label>
+            <label>Premier versement (€)<input id="first" type="number" value="19472"></label>
+            <label>Baisse annuelle (€)<input id="drop" type="number" value="198"></label>
+            <label>Nombre d’années<input id="years" type="number" value="15"></label>
+          </div>
+          <button class="btn" style="margin-top:.8rem" type="button" onclick="calcCredit()">Recalculer</button>
+          <div class="calc-output" id="creditOutput" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="ex2">
+        <span class="tag math">Fonctions</span><span class="tag math">Équation du second degré</span><span class="tag vente">Prix et marché</span>
+        <h2>Exercice 2 - Offre et demande de lots de fleurs</h2>
+        <div class="callout">
+          <strong>Modèle donné</strong> : f(q) = -0,01q² + 9 et g(q) = 0,25q + 1, avec q entre 0 et 30, exprimé en milliers de lots.
+        </div>
+
+        <h3>1. Représenter les fonctions</h3>
+        <p>La courbe de f est une parabole décroissante sur l’intervalle étudié. La courbe de g est une droite croissante. Elles se coupent une fois pour q positif.</p>
+        <div class="chart-wrap">
+          <svg id="marketChart" viewBox="0 0 760 420" role="img" aria-label="Courbes des fonctions f et g entre 0 et 30"></svg>
+        </div>
+        <div class="legend"><span><span class="dot" style="background:#215b93"></span>f(q) = -0,01q² + 9</span><span><span class="dot" style="background:#b42318"></span>g(q) = 0,25q + 1</span><span><span class="dot" style="background:#26734d"></span>Équilibre</span></div>
+
+        <details>
+          <summary>Méthode de saisie dans un tableur ou un grapheur</summary>
+          <div>
+            <ol>
+              <li>Créer une colonne q allant de 0 à 30.</li>
+              <li>Saisir en face : <strong>=-0,01*A2^2+9</strong> pour f et <strong>=0,25*A2+1</strong> pour g, en adaptant la cellule.</li>
+              <li>Recopier les formules vers le bas.</li>
+              <li>Insérer un nuage de points avec courbes.</li>
+              <li>Nommer les axes et les séries. Sans unités, le graphique reste incomplet.</li>
+            </ol>
+          </div>
+        </details>
+
+        <h3>2. Lire graphiquement le point d’intersection</h3>
+        <div class="answer">
+          <p>La lecture du graphique donne environ :</p>
+          <div class="formula">I ≈ (18,423 ; 5,606)</div>
+          <p>Le premier nombre est une quantité en milliers de lots. Le second est le prix indiqué par le modèle.</p>
+        </div>
+
+        <h3>3. Vérifier le résultat par le calcul</h3>
+        <div class="answer">
+          <p>Au point d’intersection, les deux fonctions ont la même valeur :</p>
+          <div class="formula">-0,01q² + 9 = 0,25q + 1</div>
+          <div class="formula">-0,01q² - 0,25q + 8 = 0</div>
+          <p>On multiplie par -100 pour supprimer les décimales :</p>
+          <div class="formula">q² + 25q - 800 = 0</div>
+          <div class="formula">Δ = 25² - 4 × 1 × (-800) = 625 + 3 200 = 3 825</div>
+          <div class="formula">q = (-25 ± √3 825) / 2</div>
+          <p>Les deux solutions sont environ -43,423 et 18,423. Une quantité négative n’a pas de sens ici, donc on conserve q ≈ 18,423.</p>
+          <div class="formula">g(18,423) = 0,25 × 18,423 + 1 ≈ 5,606</div>
+          <p class="result">Le calcul confirme le point I ≈ (18,423 ; 5,606).</p>
+        </div>
+        <div class="oral">Une équation peut donner deux solutions mathématiques, mais le contexte professionnel permet d’écarter une quantité négative.</div>
+
+        <h3>4. Quantité et prix d’équilibre</h3>
+        <div class="answer">
+          <p>q ≈ 18,423 milliers de lots, soit 18 423 lots. Arrondi à 100 lots près :</p>
+          <div class="formula">18 423 lots ≈ 18 400 lots</div>
+          <p>Le prix d’équilibre arrondi à 0,10 € près vaut :</p>
+          <div class="formula">5,6058 € ≈ 5,60 €</div>
+          <p class="result">Quantité d’équilibre : environ 18 400 lots. Prix d’équilibre : environ 5,60 € selon l’unité annoncée par l’exercice.</p>
+        </div>
+        <div class="callout teacher">
+          <strong>Vigilance sur l’arrondi monétaire</strong> : 5,6058 arrondi mathématiquement au dixième donne 5,6, que l’on écrit 5,60 € dans un affichage monétaire à deux décimales. Si le professeur conserve une seule décimale, écrire 5,6 €.
+        </div>
+
+        <h3>5. Pour quelle quantité f est-elle supérieure à g ?</h3>
+        <div class="answer">
+          <p>Sur l’intervalle [0 ; 30], la courbe de f est au-dessus de celle de g avant leur intersection.</p>
+          <div class="formula">f(q) &gt; g(q) pour 0 ≤ q &lt; 18,423</div>
+          <p>En quantité réelle : moins d’environ 18 423 lots. À l’équilibre, les valeurs sont égales.</p>
+        </div>
+        <div class="oral">La frontière entre les deux situations est le point d’équilibre. Avant, f est au-dessus de g ; après, g est au-dessus de f.</div>
+
+        <div class="callout warning depth">
+          <strong>Nuance économique importante</strong>
+          <p>Le support nomme f « fonction d’offre » alors que f décroît, et g « fonction de demande » alors que g croît. Dans le modèle économique habituel exprimant le prix en fonction de la quantité, la courbe d’offre est plutôt croissante et la courbe de demande plutôt décroissante. Pour la résolution mathématique, on respecte les lettres du support. Pour le commentaire commercial, on peut signaler que le modèle est simplifié ou que les étiquettes semblent inversées.</p>
+        </div>
+
+        <div class="callout business">
+          <strong>Commentaires Vente et commerce à développer</strong>
+          <ul>
+            <li><strong>Prix de marché</strong> : le prix n’est pas fixé au hasard. Il dépend des coûts, de la demande et de la concurrence, conformément aux savoirs associés du référentiel.</li>
+            <li><strong>Saisonnalité</strong> : les fêtes printanières augmentent la demande de fleurs. Le responsable anticipe les volumes, les commandes, les stocks et le personnel.</li>
+            <li><strong>Produits périssables</strong> : une surestimation de la demande crée des invendus et de la démarque. Une sous-estimation provoque des ruptures et des ventes perdues.</li>
+            <li><strong>Décision</strong> : le point d’équilibre sert de repère, pas de vérité absolue. Une météo inhabituelle, une promotion, un concurrent ou un événement local peuvent déplacer la demande.</li>
+            <li><strong>Argumentation vendeur</strong> : le prix doit être relié à la valeur perçue, à la qualité, à la composition du lot, à la disponibilité et au service proposé.</li>
+            <li><strong>Limite du modèle</strong> : une fonction est une représentation simplifiée. Un professionnel confronte le résultat aux données du terrain.</li>
+          </ul>
+        </div>
+
+        <details class="depth">
+          <summary>Questions orales pour faire le lien avec la vente</summary>
+          <div>
+            <ul>
+              <li>« Que risque le fleuriste s’il commande beaucoup plus que la quantité réellement demandée ? »</li>
+              <li>« Quels événements peuvent déplacer la demande de fleurs ? »</li>
+              <li>« Pourquoi un prix d’équilibre n’est-il pas forcément le prix affiché par toutes les enseignes ? »</li>
+              <li>« Quelles données du magasin permettraient de vérifier ce modèle ? »</li>
+              <li>« Quelle action commerciale proposer si les stocks sont trop élevés à deux jours de la fête ? »</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section class="panel" id="ex3">
+        <span class="tag math">Lecture graphique</span><span class="tag math">Équation et inéquation</span><span class="tag vente">Fréquentation</span><span class="tag alert">Deux solutions</span>
+        <h2>Exercice 3 - Quel parc a la plus grande fréquentation ?</h2>
+        <div class="callout">
+          <strong>Repérage</strong> : x = 1 correspond à 2010, x = 2 à 2011, ..., x = 10 à 2019. f représente le Futuroscope et g le Parc Astérix, en millions d’entrées.
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Année</th><th>Rang x</th><th>Futuroscope f(x)</th><th>Parc Astérix g(x)</th><th>Écart f - g</th></tr></thead>
+            <tbody>
+              <tr><td>2010</td><td>1</td><td>1,81</td><td>1,79</td><td>+0,02</td></tr>
+              <tr><td>2011</td><td>2</td><td>1,85</td><td>1,663</td><td>+0,187</td></tr>
+              <tr><td>2012</td><td>3</td><td>1,90</td><td>1,66</td><td>+0,24</td></tr>
+              <tr><td>2013</td><td>4</td><td>1,86</td><td>1,60</td><td>+0,26</td></tr>
+              <tr><td>2014</td><td>5</td><td>1,89</td><td>1,65</td><td>+0,24</td></tr>
+              <tr><td>2015</td><td>6</td><td>1,89</td><td>1,81</td><td>+0,08</td></tr>
+              <tr><td>2016</td><td>7</td><td>1,91</td><td>1,92</td><td>-0,01</td></tr>
+              <tr><td>2017</td><td>8</td><td>2,00</td><td>2,10</td><td>-0,10</td></tr>
+              <tr><td>2018</td><td>9</td><td>2,15</td><td>1,95</td><td>+0,20</td></tr>
+              <tr><td>2019</td><td>10</td><td>2,20</td><td>1,97</td><td>+0,23</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>1. Représentation graphique</h3>
+        <div class="chart-wrap">
+          <svg id="attendanceChart" viewBox="0 0 820 440" role="img" aria-label="Fréquentation du Futuroscope et du Parc Astérix de 2010 à 2019"></svg>
+        </div>
+        <div class="legend"><span><span class="dot" style="background:#215b93"></span>Futuroscope</span><span><span class="dot" style="background:#b42318"></span>Parc Astérix</span><span><span class="dot" style="background:#26734d"></span>Croisements interpolés</span></div>
+
+        <h3>2a. Résoudre f(x) = g(x)</h3>
+        <div class="answer">
+          <p>Le graphique montre <strong>deux</strong> croisements :</p>
+          <div class="formula">x ≈ 6,89 et x ≈ 8,33</div>
+          <p>Ils se situent entre les rangs 6 et 7, puis entre les rangs 8 et 9.</p>
+        </div>
+        <details open>
+          <summary>Vérification détaillée par interpolation linéaire</summary>
+          <div>
+            <h4>Premier croisement entre 2015 et 2016</h4>
+            <p>Entre x = 6 et x = 7, l’écart f - g passe de +0,08 à -0,01, soit une variation totale de -0,09.</p>
+            <div class="formula">Part du segment = 0,08 / (0,08 + 0,01) = 0,8889</div>
+            <div class="formula">x = 6 + 0,8889 = 6,8889</div>
+            <div class="formula">f(x) ≈ g(x) ≈ 1,908 million</div>
+            <h4>Deuxième croisement entre 2017 et 2018</h4>
+            <p>Entre x = 8 et x = 9, l’écart f - g passe de -0,10 à +0,20.</p>
+            <div class="formula">Part du segment = 0,10 / (0,10 + 0,20) = 1/3</div>
+            <div class="formula">x = 8 + 1/3 = 8,3333</div>
+            <div class="formula">f(x) ≈ g(x) ≈ 2,05 millions</div>
+          </div>
+        </details>
+
+        <h3>2b. Interprétation concrète</h3>
+        <div class="answer">
+          <p>Si l’on relie les points annuels par des segments, les deux parcs auraient eu une fréquentation équivalente une première fois entre 2015 et 2016, autour de 1,908 million d’entrées, puis une seconde fois entre 2017 et 2018, autour de 2,05 millions.</p>
+        </div>
+        <div class="callout teacher">
+          <strong>Distinction essentielle</strong> : le tableau ne contient aucune année où les deux valeurs sont exactement égales. Les égalités x ≈ 6,89 et x ≈ 8,33 proviennent de l’interpolation créée par les segments du graphique. Elles sont estimées, pas observées directement.
+        </div>
+
+        <h3>3a. Résoudre f(x) ≤ g(x)</h3>
+        <div class="answer">
+          <p>Sur le graphique continu formé par les segments, la courbe du Futuroscope est sous celle du Parc Astérix entre les deux croisements :</p>
+          <div class="formula">6,89 ≤ x ≤ 8,33 environ</div>
+          <p>Si l’on s’en tient aux seules observations annuelles du tableau, cela correspond aux rangs :</p>
+          <div class="formula">x = 7 et x = 8, donc 2016 et 2017</div>
+        </div>
+
+        <h3>3b. Interprétation concrète</h3>
+        <div class="answer">
+          <p>Sur les données annuelles disponibles, le Parc Astérix a accueilli au moins autant de visiteurs que le Futuroscope en <strong>2016</strong> et en <strong>2017</strong>. En 2016, l’écart est faible : 0,01 million, soit environ 10 000 visiteurs. En 2017, l’écart atteint 0,10 million, soit environ 100 000 visiteurs.</p>
+        </div>
+        <div class="oral">Une différence de 0,10 semble petite lorsqu’on oublie l’unité. Ici, les valeurs sont en millions : 0,10 million représente 100 000 visiteurs.</div>
+
+        <div class="callout business">
+          <strong>Commentaires Vente et commerce à développer</strong>
+          <ul>
+            <li><strong>Fréquentation et volume de clients</strong> : le nombre d’entrées mesure le trafic. C’est un indicateur utile pour prévoir les ventes, les files d’attente, le personnel, la restauration et les stocks de produits dérivés.</li>
+            <li><strong>Ne pas confondre trafic et chiffre d’affaires</strong> : le parc le plus fréquenté n’est pas nécessairement le plus rentable. Il faut connaître le prix moyen du billet, le panier moyen, les coûts et la marge.</li>
+            <li><strong>Écart relatif</strong> : 100 000 visiteurs supplémentaires peuvent produire beaucoup de chiffre d’affaires, mais seulement si la capacité d’accueil et l’offre commerciale suivent.</li>
+            <li><strong>Tableau de bord</strong> : le responsable suit l’évolution, repère les ruptures de tendance, compare à l’objectif et recherche les causes : nouvelles attractions, communication, météo, calendrier scolaire, prix, concurrence.</li>
+            <li><strong>Benchmark</strong> : comparer deux concurrents aide à identifier les années fortes et faibles. La comparaison doit porter sur des indicateurs définis de la même manière.</li>
+            <li><strong>Décision commerciale</strong> : une hausse attendue du trafic peut conduire à renforcer les équipes, augmenter les stocks, étendre les horaires ou proposer une offre coupe-file.</li>
+            <li><strong>Prudence</strong> : relier deux mesures annuelles ne prouve pas ce qui s’est réellement passé entre les deux dates. Le graphique donne une estimation pédagogique.</li>
+          </ul>
+        </div>
+
+        <details class="depth">
+          <summary>Relances et mini-calculs professionnels</summary>
+          <div>
+            <ul>
+              <li>« En 2017, combien de visiteurs séparent les deux parcs ? » Réponse : 0,10 million = 100 000.</li>
+              <li>« Si le panier moyen hors billet était de 18 €, quel chiffre d’affaires additionnel pourraient représenter 100 000 visiteurs ? » Réponse : 1 800 000 €, avant prise en compte des coûts.</li>
+              <li>« Pourquoi ce montant n’est-il pas un bénéfice ? » Réponse : il faut retirer les charges et tenir compte de la marge.</li>
+              <li>« Quelles décisions opérationnelles faut-il prendre avant un pic de fréquentation ? » Personnel, stocks, sécurité, capacité, horaires, files et communication.</li>
+              <li>« Quel indicateur compléterait la fréquentation ? » Panier moyen, chiffre d’affaires, taux de conversion, marge, satisfaction ou réachat.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section class="panel" id="synthese">
+        <h2>Synthèse vente-commerce à faire retenir</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Du calcul à la décision</h3>
+            <ol>
+              <li>Identifier la grandeur et son unité.</li>
+              <li>Choisir le modèle ou la formule.</li>
+              <li>Calculer et contrôler la cohérence.</li>
+              <li>Arrondir selon le besoin professionnel.</li>
+              <li>Interpréter et proposer une décision.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Trois usages commerciaux</h3>
+            <ul class="checklist">
+              <li>Financement : expliquer le coût total et les échéances.</li>
+              <li>Prix : articuler coût, demande et concurrence.</li>
+              <li>Performance : comparer trafic, objectifs et résultats.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout business">
+          <strong>Phrase de synthèse</strong> : en commerce, les mathématiques ne servent pas seulement à obtenir un nombre. Elles servent à sécuriser l’information, argumenter un choix et prendre une décision adaptée.
+        </div>
+      </section>
+
+      <section class="panel" id="sortie">
+        <h2>Questions de fin de séance</h2>
+        <ol>
+          <li>Pourquoi le coût du crédit ne se confond-il pas avec le capital emprunté ?</li>
+          <li>À quoi correspond le point d’intersection de deux courbes dans le problème des fleurs ?</li>
+          <li>Pourquoi 0,10 million ne signifie-t-il pas 0,10 visiteur ?</li>
+          <li>Quel indicateur faut-il ajouter à la fréquentation pour parler de performance commerciale ?</li>
+          <li>Quelle attitude professionnelle adopter lorsqu’un résultat attendu ne correspond pas aux données ?</li>
+        </ol>
+        <details>
+          <summary>Éléments de réponse</summary>
+          <div>
+            <ol>
+              <li>Le capital est la somme reçue ; le coût est ce que le financement ajoute au remboursement du capital.</li>
+              <li>À une quantité et un prix pour lesquels les deux fonctions prennent la même valeur.</li>
+              <li>Parce que l’unité du tableau est le million : 0,10 million = 100 000.</li>
+              <li>Par exemple le chiffre d’affaires, le panier moyen, la marge ou la rentabilité.</li>
+              <li>Recalculer, vérifier les unités, documenter l’écart et le signaler avec précision.</li>
+            </ol>
+          </div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    Guide enseignant - 1MCVA - Séance 10 - Calculs établis à partir de la fiche de co-intervention et reliés au référentiel officiel MCV.
+  </footer>
+
+  <script>
+    const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 2 });
+
+    function setAll(open) {
+      document.querySelectorAll('details').forEach(d => d.open = open);
+    }
+    function toggleFocus() {
+      document.body.classList.toggle('focus');
+      document.getElementById('focusBtn').textContent = document.body.classList.contains('focus') ? 'Afficher les approfondissements' : 'Mode direct';
+    }
+    function toggleProjection() {
+      document.body.classList.toggle('projection');
+      document.getElementById('projectionBtn').textContent = document.body.classList.contains('projection') ? 'Quitter la projection' : 'Mode projection';
+    }
+    function calcCredit() {
+      const capital = Number(document.getElementById('capital').value);
+      const first = Number(document.getElementById('first').value);
+      const drop = Number(document.getElementById('drop').value);
+      const years = Number(document.getElementById('years').value);
+      if (![capital, first, drop, years].every(Number.isFinite) || years < 1) {
+        document.getElementById('creditOutput').textContent = 'Vérifiez les valeurs saisies.';
+        return;
+      }
+      const last = first - (years - 1) * drop;
+      const total = years * (first + last) / 2;
+      const cost = total - capital;
+      document.getElementById('creditOutput').innerHTML = `<strong>Dernier versement :</strong> ${euro.format(last)}<br><strong>Total remboursé :</strong> ${euro.format(total)}<br><strong>Coût du crédit :</strong> ${euro.format(cost)}`;
+    }
+
+    function svgEl(name, attrs = {}, text = '') {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', name);
+      Object.entries(attrs).forEach(([k,v]) => el.setAttribute(k, v));
+      if (text) el.textContent = text;
+      return el;
+    }
+
+    function drawMarketChart() {
+      const svg = document.getElementById('marketChart');
+      const W = 760, H = 420, m = {l:60,r:25,t:25,b:55};
+      const xMin=0, xMax=30, yMin=0, yMax=10;
+      const X=x=>m.l+(x-xMin)/(xMax-xMin)*(W-m.l-m.r);
+      const Y=y=>H-m.b-(y-yMin)/(yMax-yMin)*(H-m.t-m.b);
+      svg.replaceChildren();
+      svg.append(svgEl('rect',{x:0,y:0,width:W,height:H,fill:'#fff'}));
+      for(let x=0;x<=30;x+=5){
+        svg.append(svgEl('line',{x1:X(x),y1:Y(0),x2:X(x),y2:Y(10),stroke:'#d9e0e8','stroke-width':1}));
+        svg.append(svgEl('text',{x:X(x),y:H-27,'text-anchor':'middle',fill:'#52606d','font-size':13},String(x)));
+      }
+      for(let y=0;y<=10;y+=1){
+        svg.append(svgEl('line',{x1:X(0),y1:Y(y),x2:X(30),y2:Y(y),stroke:'#e7ecf1','stroke-width':1}));
+        svg.append(svgEl('text',{x:48,y:Y(y)+4,'text-anchor':'end',fill:'#52606d','font-size':13},String(y)));
+      }
+      svg.append(svgEl('line',{x1:X(0),y1:Y(0),x2:X(30),y2:Y(0),stroke:'#172033','stroke-width':2}));
+      svg.append(svgEl('line',{x1:X(0),y1:Y(0),x2:X(0),y2:Y(10),stroke:'#172033','stroke-width':2}));
+      const pathFor=fn=>{
+        let d='';
+        for(let q=0;q<=30;q+=.15){ const y=fn(q); d += `${q===0?'M':'L'} ${X(q).toFixed(2)} ${Y(y).toFixed(2)} `; }
+        return d;
+      };
+      svg.append(svgEl('path',{d:pathFor(q=>-.01*q*q+9),fill:'none',stroke:'#215b93','stroke-width':4}));
+      svg.append(svgEl('path',{d:pathFor(q=>.25*q+1),fill:'none',stroke:'#b42318','stroke-width':4}));
+      const q=18.4232921921, p=5.605823048;
+      svg.append(svgEl('circle',{cx:X(q),cy:Y(p),r:7,fill:'#26734d',stroke:'#fff','stroke-width':3}));
+      svg.append(svgEl('line',{x1:X(q),y1:Y(0),x2:X(q),y2:Y(p),stroke:'#26734d','stroke-dasharray':'6 5','stroke-width':2}));
+      svg.append(svgEl('line',{x1:X(0),y1:Y(p),x2:X(q),y2:Y(p),stroke:'#26734d','stroke-dasharray':'6 5','stroke-width':2}));
+      svg.append(svgEl('text',{x:X(q)+10,y:Y(p)-12,fill:'#17613f','font-size':14,'font-weight':800},'I ≈ (18,423 ; 5,606)'));
+      svg.append(svgEl('text',{x:(m.l+W-m.r)/2,y:H-5,'text-anchor':'middle',fill:'#172033','font-size':14,'font-weight':700},'q en milliers de lots'));
+      svg.append(svgEl('text',{x:16,y:20,fill:'#172033','font-size':14,'font-weight':700},'Prix'));
+    }
+
+    function drawAttendanceChart() {
+      const svg = document.getElementById('attendanceChart');
+      const W=820,H=440,m={l:70,r:25,t:30,b:65};
+      const f=[1.81,1.85,1.90,1.86,1.89,1.89,1.91,2.00,2.15,2.20];
+      const g=[1.79,1.663,1.66,1.60,1.65,1.81,1.92,2.10,1.95,1.97];
+      const yMin=1.5,yMax=2.3;
+      const X=x=>m.l+(x-1)/9*(W-m.l-m.r);
+      const Y=y=>H-m.b-(y-yMin)/(yMax-yMin)*(H-m.t-m.b);
+      svg.replaceChildren();
+      svg.append(svgEl('rect',{x:0,y:0,width:W,height:H,fill:'#fff'}));
+      for(let x=1;x<=10;x++){
+        svg.append(svgEl('line',{x1:X(x),y1:Y(yMin),x2:X(x),y2:Y(yMax),stroke:'#e3e8ee'}));
+        svg.append(svgEl('text',{x:X(x),y:H-34,'text-anchor':'middle',fill:'#52606d','font-size':12},String(2009+x)));
+      }
+      for(let y=1.5;y<=2.3001;y+=.1){
+        svg.append(svgEl('line',{x1:X(1),y1:Y(y),x2:X(10),y2:Y(y),stroke:'#e3e8ee'}));
+        svg.append(svgEl('text',{x:58,y:Y(y)+4,'text-anchor':'end',fill:'#52606d','font-size':12},y.toFixed(1).replace('.',',')));
+      }
+      svg.append(svgEl('line',{x1:X(1),y1:Y(yMin),x2:X(10),y2:Y(yMin),stroke:'#172033','stroke-width':2}));
+      svg.append(svgEl('line',{x1:X(1),y1:Y(yMin),x2:X(1),y2:Y(yMax),stroke:'#172033','stroke-width':2}));
+      const path=(arr)=>arr.map((v,i)=>`${i===0?'M':'L'} ${X(i+1)} ${Y(v)}`).join(' ');
+      svg.append(svgEl('path',{d:path(f),fill:'none',stroke:'#215b93','stroke-width':4}));
+      svg.append(svgEl('path',{d:path(g),fill:'none',stroke:'#b42318','stroke-width':4}));
+      f.forEach((v,i)=>svg.append(svgEl('circle',{cx:X(i+1),cy:Y(v),r:5,fill:'#215b93',stroke:'#fff','stroke-width':2})));
+      g.forEach((v,i)=>svg.append(svgEl('circle',{cx:X(i+1),cy:Y(v),r:5,fill:'#b42318',stroke:'#fff','stroke-width':2})));
+      [[6.8888889,1.9077778],[8.3333333,2.05]].forEach(([x,y],i)=>{
+        svg.append(svgEl('circle',{cx:X(x),cy:Y(y),r:7,fill:'#26734d',stroke:'#fff','stroke-width':3}));
+        svg.append(svgEl('text',{x:X(x)+(i?10:-105),y:Y(y)-12,fill:'#17613f','font-size':13,'font-weight':800},`x ≈ ${String(x.toFixed(2)).replace('.',',')}`));
+      });
+      svg.append(svgEl('text',{x:18,y:20,fill:'#172033','font-size':14,'font-weight':700},'Entrées en millions'));
+      svg.append(svgEl('text',{x:(m.l+W-m.r)/2,y:H-5,'text-anchor':'middle',fill:'#172033','font-size':14,'font-weight':700},'Année'));
+    }
+
+    calcCredit();
+    drawMarketChart();
+    drawAttendanceChart();
+  </script>
+</body>
+</html>
